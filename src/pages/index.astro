@@ -111,7 +111,6 @@ const products = [
     href: 'https://cat.altivola.workers.dev',
     cta: 'Mulai latihan',
     ctaEn: 'Start practicing',
-    repo: 'https://github.com/pinguincharming/pichy-cat',
     download: false,
   },
 ]
@@ -197,7 +196,9 @@ const field =
                     >
                       {product.cta}
                     </a>
-                    <a href={product.repo} class="text-sm font-semibold text-muted hover:text-fg"><span data-en="Source code">Kode sumber</span> →</a>
+                    {product.repo && (
+                      <a href={product.repo} class="text-sm font-semibold text-muted hover:text-fg"><span data-en="Source code">Kode sumber</span> →</a>
+                    )}
                   </div>
                   {product.download && (
                     <p data-download-other hidden class="text-[13px] text-faint" />
