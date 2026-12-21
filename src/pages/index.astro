@@ -5,6 +5,9 @@ import Hero from '../components/Hero.astro'
 import Preferences from '../components/Preferences.astro'
 
 const icons = {
+  timer: '<path d="M10 2h4m-2 0v3m6 2 2-2"/><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/>',
+  book: '<path d="M12 6C10 4 5 4 2 5v14c3-1 8-1 10 1 2-2 7-2 10-1V5c-3-1-8-1-10 1Zm0 0v14"/>',
+  repeat: '<path d="M3 11a9 9 0 1 1 3 8m-3-8V5m0 6h6m0 2 2 2 5-5"/>',
   database:
     '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/>',
@@ -76,10 +79,45 @@ const products = [
     repo: 'https://github.com/pinguincharming/pichy-wedding',
     download: false,
   },
+  {
+    id: 'cat',
+    name: 'Pichy CAT',
+    icon: '/products/pichy-cat-icon.png',
+    tagline: 'Latihan CPNS, mulai dari 20 menit.',
+    taglineEn: 'Try a 20-minute CPNS practice test.',
+    text: 'Coba 22 soal awal buat cari tahu apa yang perlu kamu pelajari. Lanjut ke simulasi SKD atau latihan SKB Pranata Komputer. Gratis, tanpa akun.',
+    textEn:
+      'Try 22 questions to find out what to study first. Practice for the SKD or the Pranata Komputer SKB in Indonesian. Free to use, no account needed.',
+    features: [
+      {
+        icon: icons.timer,
+        id: 'Dua simulasi SKD, masing-masing 110 soal',
+        en: 'Two timed SKD tests with 110 questions each',
+      },
+      {
+        icon: icons.book,
+        id: '342 soal latihan dengan pembahasan dan sumber',
+        en: '342 practice questions with explanations and sources',
+      },
+      {
+        icon: icons.repeat,
+        id: 'Ulangi soal yang terlewat, bahkan saat offline',
+        en: 'Review missed questions, even offline',
+      },
+    ],
+    image: '/products/pichy-cat.webp',
+    imageAlt: 'Beranda Pichy CAT dengan tes awal, progres mingguan, dan empat bidang latihan',
+    altEn: 'Pichy CAT home with a diagnostic test, weekly progress and four practice areas',
+    href: 'https://cat.altivola.workers.dev',
+    cta: 'Mulai latihan',
+    ctaEn: 'Start practicing',
+    repo: 'https://github.com/pinguincharming/pichy-cat',
+    download: false,
+  },
 ]
 
 const title = 'Pinguin Charming: alat digital simpel dan open source'
-const description = 'Studio software kecil. Coba aplikasi database gratis dan undangan nikah online.'
+const description = 'Studio software kecil. Coba aplikasi database, undangan nikah online, dan latihan CPNS gratis.'
 // Absolute URLs for link previews. They follow `site` in astro.config.mjs, so a new domain changes in one place.
 const url = new URL('/', Astro.site).href
 const image = new URL('/og.jpg', Astro.site).href
