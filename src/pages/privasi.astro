@@ -5,7 +5,8 @@ import Language from '../components/Language.astro'
 import Preferences from '../components/Preferences.astro'
 
 const title = 'Privasi · Pinguin Charming'
-const description = 'Data apa yang disimpan website Pinguin Charming, buat apa, dan cara minta dihapus.'
+const description =
+  'Data apa yang disimpan website, akun, dan produk Pinguin Charming, buat apa, dan cara minta dihapus.'
 const url = new URL('/privasi/', Astro.site).href
 
 const sections = [
@@ -14,8 +15,8 @@ const sections = [
     en: 'What is stored',
     body: [
       {
-        id: 'Website ini cuma nyimpen data yang kamu kirim sendiri lewat form.',
-        en: 'This website only stores what you send through its forms.',
+        id: 'Tanpa akun, website ini cuma nyimpen data yang kamu kirim sendiri lewat form.',
+        en: 'Without an account, this website only stores what you send through its forms.',
       },
       {
         id: 'Form usulan: ide dan email kamu. Form langganan: email kamu. Datanya disimpan di database Cloudflare D1.',
@@ -60,6 +61,32 @@ const sections = [
     ],
   },
   {
+    id: 'Akun Pinguin Charming',
+    en: 'Pinguin Charming account',
+    body: [
+      {
+        id: 'Pichy CAT, Pichy Wedding, dan Pichy Artifacts pakai satu akun yang sama. Kamu masuk lewat Google, atau GitHub di produk yang nyediain.',
+        en: 'Pichy CAT, Pichy Wedding and Pichy Artifacts share one account. You sign in with Google, or with GitHub where a product offers it.',
+      },
+      {
+        id: 'Dari Google atau GitHub, kami menerima nama, email, foto profil, nomor akun, dan token login. Kami gak minta akses ke Gmail, Drive, kontak, atau repo kamu, dan gak pernah menerima kata sandi kamu.',
+        en: 'From Google or GitHub we receive your name, email, profile photo, account number and sign-in tokens. We do not ask for access to your Gmail, Drive, contacts or repositories, and we never receive your password.',
+      },
+      {
+        id: 'Data itu cuma dipakai buat mengenali kamu, nampilin akun kamu, dan menjaga keamanan login. Gak dipakai buat iklan, gak dijual, dan gak dipakai buat melatih AI.',
+        en: 'That data is only used to recognize you, show your account and keep sign-in secure. It is not used for ads, not sold and not used to train AI.',
+      },
+      {
+        id: 'Saat kamu masuk, alamat IP dan jenis browser ikut disimpan. Cookie dipakai buat menjaga kamu tetap masuk.',
+        en: 'When you sign in, your IP address and browser type are stored too. Cookies keep you signed in.',
+      },
+      {
+        id: 'Data akun disimpan di database Neon dan diproses di Cloudflare.',
+        en: 'Account data is stored in a Neon database and processed on Cloudflare.',
+      },
+    ],
+  },
+  {
     id: 'Produk Pichy',
     en: 'Pichy products',
     body: [
@@ -68,8 +95,16 @@ const sections = [
         en: 'Pichy DB runs on your computer. Connections, database passwords and query history stay on your computer and are never sent to Pinguin Charming. The app only contacts GitHub to check for updates.',
       },
       {
-        id: 'Pichy Wedding nyimpen undangan yang kamu bikin di servernya. Halaman ini cuma membahas website Pinguin Charming.',
-        en: 'Pichy Wedding stores the invitations you create on its servers. This page only covers the Pinguin Charming website.',
+        id: 'Pichy CAT nyimpen jawaban, skor, dan jadwal belajar kamu. Rinciannya ada di cat.pinguincharming.com/#privasi.',
+        en: 'Pichy CAT stores your answers, scores and study schedule. Details are at cat.pinguincharming.com/#privasi.',
+      },
+      {
+        id: 'Pichy Wedding nyimpen undangan yang kamu bikin beserta data tamunya. Rinciannya ada di wedding.pinguincharming.com/privasi.',
+        en: 'Pichy Wedding stores the invitations you create and their guest data. Details are at wedding.pinguincharming.com/privasi.',
+      },
+      {
+        id: 'Pichy Artifacts nyimpen halaman yang kamu terbitkan, komentar, dan email orang yang kamu kasih akses. Halaman bersifat privat sampai kamu bagikan.',
+        en: 'Pichy Artifacts stores the pages you publish, comments, and the emails of people you give access to. Pages stay private until you share them.',
       },
     ],
   },
@@ -78,8 +113,8 @@ const sections = [
     en: 'Deleting your data',
     body: [
       {
-        id: 'Kirim permintaan lewat form usulan di beranda pakai email yang sama, nanti datanya dihapus.',
-        en: 'Send a request through the suggestion form on the homepage using the same email, and your data will be deleted.',
+        id: 'Kirim permintaan lewat form usulan di beranda pakai email yang sama, nanti datanya dihapus. Ini juga berlaku buat akun Pinguin Charming.',
+        en: 'Send a request through the suggestion form on the homepage using the same email, and your data will be deleted. This also covers your Pinguin Charming account.',
       },
     ],
   },
@@ -120,7 +155,7 @@ const sections = [
           <h1 class="font-display text-[clamp(34px,5vw,52px)] leading-[1.1] font-bold tracking-[-0.02em]" data-en="Your data, plainly explained.">
             Data kamu, dijelasin apa adanya.
           </h1>
-          <p class="text-faint" data-en="Last updated 16 December 2026">Terakhir diperbarui 16 Desember 2026</p>
+          <p class="text-faint" data-en="Last updated 29 December 2026">Terakhir diperbarui 29 Desember 2026</p>
         </div>
         {
           sections.map((section) => (

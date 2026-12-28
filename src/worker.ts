@@ -7,6 +7,8 @@ interface Env {
   RESEND_API_KEY?: string
   /** With Resend's test sender (onboarding@resend.dev) this must be the email of the Resend account. */
   OWNER_ALERT_EMAIL?: string
+  /** Sender of the alerts, on a domain verified in Resend. Empty means Resend's test sender. */
+  OWNER_ALERT_FROM?: string
 }
 
 const json = (status: number, body: object) =>
@@ -45,7 +47,7 @@ async function alertOwner(env: Env, table: 'ideas' | 'subscribers', subject: str
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: 'Pinguin Charming www <onboarding@resend.dev>',
+        from: env.OWNER_ALERT_FROM || 'Pinguin Charming www <onboarding@resend.dev>',
         to: [env.OWNER_ALERT_EMAIL],
         subject,
         text,

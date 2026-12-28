@@ -34,7 +34,7 @@ Both need `wrangler login` with the Cloudflare account that owns pinguincharming
 
 ## Alerts
 
-A new idea or subscriber is emailed to the owner through Resend, so the entries do not sit unread. An idea mail has Reply-To set to the visitor's email, or a WhatsApp link when they left a phone number. At most 10 alert emails go out per hour for each form. The Worker secrets `RESEND_API_KEY` and `OWNER_ALERT_EMAIL` live in `www/prod.env` in the private secrets repo, and the deploy uploads them. With Resend's test sender (`onboarding@resend.dev`) `OWNER_ALERT_EMAIL` must be the email of the Resend account. Without both secrets there are no alerts.
+A new idea or subscriber is emailed to the owner through Resend, so the entries do not sit unread. An idea mail has Reply-To set to the visitor's email, or a WhatsApp link when they left a phone number. At most 10 alert emails go out per hour for each form. The Worker secrets `RESEND_API_KEY` and `OWNER_ALERT_EMAIL` live in `www/prod.env` in the private secrets repo, and the deploy uploads them. With Resend's test sender (`onboarding@resend.dev`) `OWNER_ALERT_EMAIL` must be the email of the Resend account. Set `OWNER_ALERT_FROM` to send from a domain that is verified in Resend. Without both secrets there are no alerts.
 
 ## Deploy
 
