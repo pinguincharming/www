@@ -78,9 +78,15 @@ async function readBody(req: Request): Promise<Record<string, unknown> | null> {
   }
 }
 
+const moved = new Set(['www.pinguincharming.com', 'www.altivola.workers.dev'])
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const { pathname } = new URL(req.url)
+    const url = new URL(req.url)
+    const { pathname } = url
+    // One address for the site. The www one and the workers.dev one from before the domain lead here.
+    if (moved.has(url.hostname) && ['GET', 'HEAD'].includes(req.method))
+      return Response.redirect(`https://pinguincharming.com${pathname}${url.search}`, 301)
 
     if (pathname === '/api/idea') {
       const body = await readBody(req)
@@ -99,7 +105,7 @@ export default {
           'ideas',
           'Pinguin Charming www: ide baru',
           [
-            'Ide baru dari form di www.altivola.workers.dev.',
+            'Ide baru dari form di pinguincharming.com.',
             '',
             `Nama: ${name ?? '-'}`,
             `Kontak: ${contact}`,

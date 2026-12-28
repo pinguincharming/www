@@ -1,17 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Lives at https://www.altivola.workers.dev
+  // Lives at https://pinguincharming.com. The Worker sends the www and workers.dev addresses there.
   "name": "www",
   "main": "src/worker.ts",
+  "routes": [
+    { "pattern": "pinguincharming.com", "custom_domain": true },
+    { "pattern": "www.pinguincharming.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
-  // The Astro build is plain static files. The Worker only handles the two forms. Unknown paths answer 404
+  // The Astro build is plain static files. The Worker handles the two forms and the old addresses, so it
+  // runs first for pages. Unknown paths answer 404
   // with dist/404.html (from src/pages/404.astro). Headers for the files are in public/_headers.
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/*", "!/_astro/*", "!/hero/*", "!/pichy/*", "!/products/*", "!/*.png", "!/*.jpg", "!/*.ico"]
   },
   "d1_databases": [
     {

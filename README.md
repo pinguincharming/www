@@ -1,8 +1,8 @@
 # www
 
-The Pinguin Charming website: https://www.altivola.workers.dev
+The Pinguin Charming website: https://pinguincharming.com
 
-Astro and Tailwind power the [product page](https://www.altivola.workers.dev/#produk), support page and privacy notice. A Cloudflare Worker stores product ideas and newsletter subscriptions in D1.
+Astro and Tailwind power the [product page](https://pinguincharming.com/#produk), support page and privacy notice. A Cloudflare Worker stores product ideas and newsletter subscriptions in D1.
 
 ## Update the Pichy DB card
 
@@ -26,7 +26,7 @@ pnpm leads         # latest 50 ideas
 pnpm subscribers   # every email on the list
 ```
 
-Both need `wrangler login` with the Cloudflare account that owns altivola.workers.dev.
+Both need `wrangler login` with the Cloudflare account that owns pinguincharming.com.
 
 ## Headers and 404
 
