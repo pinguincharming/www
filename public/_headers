@@ -1,6 +1,7 @@
 # Headers for every page and file the Worker serves from dist. They do not apply to the Worker's own answers
 # (the two forms), which set what they need in src/worker.ts.
 /*
+  Strict-Transport-Security: max-age=15552000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
